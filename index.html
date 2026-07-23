@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ru">
+    
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <title>Кирилл ❤️ Вика</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Caveat:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div id="loader">
+
+        <div class="loader-content">
+
+            <p class="loader-top">WEDDING GAME · 1990</p>
+
+            <h1>КИРИЛЛ ❤ ВИКА</h1>
+
+            <div class="loading-bar">
+
+                <div class="loading-progress"></div>
+
+            </div>
+
+            <p class="loader-status">ЗАГРУЗКА<span class="loader-dots">...</span></p>
+
+            <p class="press-start">PLAYER 1 & PLAYER 2 READY</p>
+
+        </div>
+
+    </div>
+
+    <!-- VHS Noise -->
+
+    <div class="noise"></div>
+
+    <div class="scanlines"></div>
+
+    <!-- Falling roses -->
+
+    <div id="roses-container"></div>
+
+    <!-- ===================== -->
+    <!-- MUSIC -->
+    <!-- ===================== -->
+
+    <audio id="music" loop preload="auto" playsinline>
+
+        <source src="music/music_wed.mp3" type="audio/mpeg">
+
+    </audio>
+
+    <button id="musicButton" aria-label="Музыка">
+
+        🎵 МУЗЫКА
+
+    </button>
+
+    <!-- ===================== -->
+    <!-- Navigation -->
+    <!-- ===================== -->
+
+    <nav>
+
+        <div class="logo">
+
+            ❤️ Кирилл & Вика ❤️
+
+        </div>
+
+        <ul class="desktop-menu">
+
+            <li><a href="#hero">Главная</a></li>
+
+            <li><a href="#story">История</a></li>
+
+            <li><a href="#timer">До свадьбы</a></li>
+
+            <li><a href="#schedule">Тайминг</a></li>
+
+            <li><a href="#gallery">Фото</a></li>
+
+            <li><a href="#location">Локация</a></li>
+
+            <li><a href="#rsvp">Анкета</a></li>
+
+        </ul>
+
+        <button class="menu-toggle" aria-label="Открыть меню">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </nav>
+
+    <div class="mobile-menu">
+
+        <a href="#hero">Главная</a>
+
+        <a href="#story">История</a>
+
+        <a href="#timer">До свадьбы</a>
+
+        <a href="#schedule">Тайминг</a>
+
+        <a href="#gallery">Фото</a>
+
+        <a href="#location">Локация</a>
+
+        <a href="#rsvp">Анкета</a>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- HERO -->
+    <!-- ===================== -->
+
+    <section id="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <span class="vhs-label">
+
+                ● REC
+
+            </span>
+
+            <h2>
+
+                Жених и невеста
+
+            </h2>
+
+            <h1>
+
+                Тили-тили тесто ❤️
+
+            </h1>
+
+            <h1 class="hero-title">
+                Кирилл & Вика
+            </h1>
+
+        <div class="hero-photo">
+            <img src="img/img_photo.jpg" alt="Кирилл и Вика">
+        </div>
+
+<p class="hero-text">
+    Дорогие гости, мы решили выйти на новый уровень — сыграть свадьбу!
+</p>
+
+            <p class="hero-text">
+
+                Собираемся большой компанией,
+                чтобы отметить этот день
+                весело, атмосферно,
+                как в лучшие времена
+                вашего детства и молодости.
+
+                <br><br>
+
+                Без пафоса.
+
+                Только смех,
+
+                счастье,
+
+                танцы,
+
+                самогон,
+
+                водочка
+
+                и самые близкие люди ❤️
+
+            </p>
+
+            <a href="#rsvp" class="mainButton">
+
+                Подтвердить присутствие
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- DATE -->
+    <!-- ===================== -->
+
+    <section class="date-section reveal">
+
+        <div class="polaroid">
+
+            <span class="smallTitle">
+
+                Записывайте дату
+
+            </span>
+
+            <h2>
+
+                27.08.2026
+
+            </h2>
+
+            <p>
+
+                Этот день станет началом
+                нашей семейной истории.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- STORY -->
+    <!-- ===================== -->
+
+    <section id="story" class="reveal">
+
+        <div class="container">
+
+            <h2>
+
+                Наша история
+
+            </h2>
+
+            <p>
+
+                Говорят, что самые лучшие моменты жизни
+                остаются на старых кассетах.
+
+                Именно поэтому стиль нашей свадьбы —
+                это тёплая атмосфера 90-х,
+                любимые песни,
+                плёночные фотографии,
+                смех друзей
+                и счастливые воспоминания.
+
+            </p>
+
+            <p>
+
+                Мы очень хотим,
+                чтобы этот день
+                стал одной большой видеокассетой,
+                которую мы будем пересматривать
+                всю жизнь.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- VHS CASSETTE -->
+    <!-- ===================== -->
+
+    <section class="cassette-section reveal">
+
+        <div class="cassette">
+
+            <div class="cassette-top"></div>
+
+            <div class="cassette-center">
+
+                <h2 class="love-title">LOVE STORY</h2>
+
+<h3 class="love-subtitle">Кирилл ❤️ Вика</h3>
+
+            </div>
+
+            <div class="cassette-bottom"></div>
+
+        </div>
+
+    </section>
+
+        <!-- ===================== -->
+    <!-- TIMER -->
+    <!-- ===================== -->
+
+    <section id="timer" class="timer-section reveal">
+
+        <div class="container">
+
+            <h2>До нашей свадьбы осталось</h2>
+
+            <div id="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Дней</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Часов</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Минут</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Секунд</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- TIMELINE -->
+    <!-- ===================== -->
+
+    <section id="schedule" class="timeline reveal">
+
+        <div class="container">
+
+            <h2>План гулянки</h2>
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    15:30
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Сбор гостей</h3>
+
+                    <p>
+
+                        Встречаемся, обнимаемся,
+                        фотографируемся и
+                        начинаем создавать самые
+                        тёплые воспоминания.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    16:00
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Церемония</h3>
+
+                    <p>
+
+                        Момент,
+                        когда встретятся корабли любви
+                        и появится новая семья.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    17:00
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Начало банкета</h3>
+
+                    <p>
+
+                        Танцы,
+                        веселье,
+                        музыка,
+                        вкусная еда,
+                        самогон,
+                        водочка
+                        и море улыбок!
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- LOCATION -->
+    <!-- ===================== -->
+
+    <section id="location" class="reveal">
+
+        <div class="container">
+
+            <h2>
+
+                Где будем отмечать?
+
+            </h2>
+
+            <div class="polaroid">
+
+                <h3>
+
+                    «Золотая подкова»
+
+                </h3>
+
+                <p>
+
+                    Мы выбрали это место не просто так —
+                    пусть удача сопровождает
+                    нас всю жизнь ❤️
+
+                </p>
+
+                <p>
+
+                    <strong>
+
+                        Адрес:
+
+                    </strong>
+
+                    г. Барнаул,
+                    шоссе Ленточный Бор, 31
+
+                </p>
+
+            </div>
+
+            <div id="map"></div>
+
+                <a 
+                    href="#" 
+                    id="routeButton"
+                    class="glow-button">
+                    🚗 Построить маршрут
+                </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- DRESS CODE -->
+    <!-- ===================== -->
+
+    <section id="dresscode" class="reveal">
+
+        <div class="container">
+
+            <h2>
+
+                Дресс-код
+
+            </h2>
+
+            <div class="dress-window">
+
+                <div class="dress-titlebar">
+
+                    <span class="dress-title-text">DRESS_CODE.EXE</span>
+
+                    <span class="dress-title-buttons">
+                        <span>_</span><span>□</span><span>✕</span>
+                    </span>
+
+                </div>
+
+                <div class="dress-body">
+
+                    <div class="dress-col">
+
+                        <h3>💃 Дамы</h3>
+
+                        <p>
+
+                            Оверсайз-костюмы с плечами,
+                            рубашки, короткие юбки,
+                            украшения, чокеры,
+                            объёмные начёсы.
+
+                        </p>
+
+                        <p class="dress-accent">
+
+                            Макияж: чем ярче, тем лучше!
+
+                        </p>
+
+                    </div>
+
+                    <div class="dress-col">
+
+                        <h3>🕺 Джентльмены</h3>
+
+                        <p>
+
+                            Клёш, кожанки, футболки,
+                            рубашки с подтяжками,
+                            туфли, костюмчики, цепи,
+                            малиновые пиджаки.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3 class="collage-title">
+
+                📼 Вдохновение из 90-х
+
+            </h3>
+
+            <div class="dress-collage">
+
+                <div class="collage-item"><img src="img/img1.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img2.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img3.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img4.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img5.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img6.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img7.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img8.jpg" alt="Стиль 90-х"></div>
+
+                <div class="collage-item"><img src="img/img9.jpg" alt="Стиль 90-х"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- GIFT -->
+    <!-- ===================== -->
+
+    <section id="gift" class="reveal">
+
+        <div class="container">
+
+            <h2>
+
+                Про подарок
+
+            </h2>
+
+            <div class="gift-box">
+
+                <div class="gift-icon">
+
+                    🎁
+
+                </div>
+
+                <p>
+
+                    Для нас важнее всего
+                    ваше участие
+                    в этом важном событии.
+
+                </p>
+
+                <h3>
+
+                    Любые добрые жесты
+                    и внимание с вашей стороны
+                    станут лучшим подарком.
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- CONTACT -->
+    <!-- ===================== -->
+
+    <section id="contacts" class="reveal">
+
+        <div class="container">
+
+            <h2>
+
+                Остались вопросы?
+
+            </h2>
+
+            <div class="contact-card">
+
+                <h3>
+
+                    Организатор
+
+                </h3>
+
+                <h2>
+
+                    Анна
+
+                </h2>
+
+                <a
+
+                    href="tel:+79231667611"
+
+                    class="phone">
+
+                    +7 (923) 166-76-11
+
+                </a>
+
+                <p>
+
+                    По всем вопросам,
+                    связанным
+                    с мероприятием,
+                    можно обращаться
+                    напрямую.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+        <!-- ===================== -->
+    <!-- PHOTO GALLERY -->
+    <!-- ===================== -->
+
+    <section id="gallery" class="gallery-section reveal">
+
+        <div class="container">
+
+            <h2>Наши моменты ❤️</h2>
+
+            <p class="gallery-description">
+                Немного счастливых кадров нашей истории —
+                а после свадьбы здесь появятся фотографии
+                с лучшего дня нашей жизни.
+            </p>
+
+            <div class="gallery-slider">
+
+                <button class="slider-btn prev">&#10094;</button>
+
+                <div class="slider-track">
+
+                    <div class="photo polaroid">
+                        <img src="img/img_vk1.jpg" alt="Кирилл и Вика">
+                        <span>Самые счастливые</span>
+                    </div>
+
+                    <div class="photo polaroid">
+                        <img src="img/img_vk2.jpg" alt="Кирилл и Вика">
+                        <span>Навсегда вместе</span>
+                    </div>
+
+                </div>
+
+                <button class="slider-btn next">&#10095;</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- RSVP -->
+    <!-- ===================== -->
+
+    <section id="rsvp" class="reveal">
+
+        <div class="container">
+
+            <h2>Подтвердите присутствие</h2>
+
+            <p>
+
+                Нам будет очень приятно получить ваш ответ ❤️
+
+            </p>
+
+            <form id="rsvpForm">
+
+                <div class="input-group">
+
+                    <label>
+
+                        Имя и фамилия
+
+                    </label>
+
+                    <input id="guestName"
+                        type="text"
+                        name="name"
+                        placeholder="Например: Иван Иванов"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Ваше присутствие
+
+                    </label>
+
+                    <select id="attendance" name="attendance">
+
+                        <option>Я с удовольствием приду</option>
+
+                        <option>К сожалению, не смогу присутствовать</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Нужен ли трансфер?
+
+                    </label>
+
+                    <select id="transfer" name="transfer">
+
+                        <option>Да</option>
+
+                        <option>Нет</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Какие напитки предпочитаете?
+
+                    </label>
+
+                    <div class="checkbox-grid">
+
+                        <label><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
+
+                        <label><input type="checkbox" name="drinks" value="Белое вино"> Белое вино</label>
+
+                        <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
+
+                        <label><input type="checkbox" name="drinks" value="Лимончелло"> Лимончелло</label>
+
+                        <label><input type="checkbox" name="drinks" value="Водка"> Водка</label>
+
+                        <label><input type="checkbox" name="drinks" value="Самогон"> Самогон</label>
+
+                        <label><input type="checkbox" name="drinks" value="Безалкогольные"> Безалкогольные напитки</label>
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Есть ли аллергии?
+
+                    </label>
+
+                    <textarea
+                        id="allergy"
+                        rows="4"
+                        name="allergy"
+                        placeholder="Если есть, пожалуйста, укажите."></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="mainButton">
+
+                    ❤️ Отправить ответ ❤️
+
+                </button>
+
+            </form>
+
+            <div id="successMessage"></div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- FOOTER -->
+    <!-- ===================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h2>
+
+                Кирилл ❤️ Вика
+
+            </h2>
+
+            <p>
+
+                Спасибо,
+                что разделите
+                этот день вместе с нами.
+
+            </p>
+
+            <p>
+
+                До встречи
+
+                <strong>
+
+                    27 августа 2026 года
+
+                </strong>
+
+            </p>
+
+            <div class="footer-hearts">
+
+                ❤️ 🤍 ❤️ 🤍 ❤️
+
+            </div>
+
+            <small>
+
+                Сделано с любовью специально для наших гостей
+
+            </small>
+
+        </div>
+
+    </footer>
+
+    <!-- VHS Overlay -->
+
+    <div class="crt-overlay"></div>
+
+    <!-- Sparkles -->
+
+    <div id="sparkles"></div>
+
+    <!-- Scripts -->
+
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

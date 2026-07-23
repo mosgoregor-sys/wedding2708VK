@@ -1,0 +1,5029 @@
+/* =====================================================
+   KIRILL ❤️ VIKA WEDDING
+   STYLE.CSS
+   PART 1
+===================================================== */
+
+/* -------------------------
+   VARIABLES
+--------------------------*/
+
+:root{
+
+--dark-bg:#120b1c;
+
+--wine:#3a163d;
+
+--pink:#ff5c9d;
+
+--gold:#ffe58a;
+
+--white:#fff7fb;
+
+}
+
+/* -------------------------
+   RESET
+--------------------------*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body {
+
+background:
+
+linear-gradient(
+135deg,
+#1a1025,
+#3a163d,
+#120b1c
+);
+
+}
+
+/* -------------------------
+   VHS EFFECT
+--------------------------*/
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    repeating-linear-gradient(
+
+    transparent 0px,
+
+    rgba(255,255,255,.04) 2px,
+
+    transparent 4px
+
+    );
+
+    opacity:.4;
+
+    z-index:2;
+
+}
+
+/* -------------------------
+   NOISE
+--------------------------*/
+
+.noise{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    repeating-conic-gradient(
+
+        rgba(255,255,255,.06) 0deg 1deg,
+
+        transparent 1deg 3deg
+
+    );
+
+    background-size:180px 180px;
+
+    opacity:.08;
+
+    pointer-events:none;
+
+    z-index:3;
+
+}
+
+/* -------------------------
+   SCANLINES
+--------------------------*/
+
+.scanlines{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:4;
+
+    background:
+
+    repeating-linear-gradient(
+
+        to bottom,
+
+        rgba(255,255,255,.03),
+
+        rgba(255,255,255,.03) 1px,
+
+        transparent 3px,
+
+        transparent 5px
+
+    );
+
+}
+
+/* -------------------------
+   LOADER
+--------------------------*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#000;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:99999;
+
+}
+
+.loader-content{
+
+    text-align:center;
+
+}
+
+.loader-content h1{
+
+    font-family:'Press Start 2P';
+
+    color:#00ff66;
+
+    font-size:18px;
+
+    margin-bottom:40px;
+
+}
+
+.loading-bar{
+
+    width:320px;
+
+    height:24px;
+
+    border:3px solid white;
+
+    overflow:hidden;
+
+}
+
+.loading-progress{
+
+    width:0;
+
+    height:100%;
+
+    background:#00ff66;
+
+    animation:loading 4s forwards;
+
+}
+
+.loader-content p{
+
+    margin-top:20px;
+
+    font-size:14px;
+
+}
+
+/* -------------------------
+   NAVIGATION
+--------------------------*/
+
+nav{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    padding:18px 60px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,.15);
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    font-family:'Caveat';
+
+    font-size:38px;
+
+    color:white;
+
+    font-weight:bold;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    gap:28px;
+
+    list-style:none;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    color:var(--gold);
+
+}
+
+/* -------------------------
+   BURGER + MOBILE MENU
+--------------------------*/
+
+.menu-toggle{
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    gap:6px;
+
+    width:46px;
+
+    height:46px;
+
+    padding:8px;
+
+    background:rgba(255,255,255,.12);
+
+    border:2px solid rgba(255,255,255,.4);
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.menu-toggle span{
+
+    display:block;
+
+    height:3px;
+
+    width:100%;
+
+    background:white;
+
+    border-radius:3px;
+
+    transition:.3s;
+
+}
+
+.menu-toggle.open span:nth-child(1){
+
+    transform:translateY(9px) rotate(45deg);
+
+}
+
+.menu-toggle.open span:nth-child(2){
+
+    opacity:0;
+
+}
+
+.menu-toggle.open span:nth-child(3){
+
+    transform:translateY(-9px) rotate(-45deg);
+
+}
+
+.mobile-menu{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100dvh;
+
+    padding:110px 30px 40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:8px;
+
+    background:rgba(15,15,25,.96);
+
+    backdrop-filter:blur(20px);
+
+    z-index:990;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(-12px);
+
+    transition:.35s;
+
+    overflow-y:auto;
+
+}
+
+.mobile-menu.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+.mobile-menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:26px;
+
+    font-family:'Caveat';
+
+    padding:12px 24px;
+
+    border-radius:12px;
+
+    width:100%;
+
+    max-width:340px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.mobile-menu a:hover,
+.mobile-menu a:active{
+
+    background:rgba(255,255,255,.12);
+
+    color:var(--gold);
+
+}
+
+@media(max-width:900px){
+
+    nav{
+
+        padding:12px 20px;
+
+    }
+
+    .logo{
+
+        font-size:28px;
+
+    }
+
+    .desktop-menu{
+
+        display:none;
+
+    }
+
+    .menu-toggle{
+
+        display:flex;
+
+    }
+
+}
+
+/* -------------------------
+   MUSIC BUTTON
+--------------------------*/
+
+#musicButton{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:70px;
+
+    height:70px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:linear-gradient(45deg,#ff5ca8,#ff95cc);
+
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:
+
+    0 0 25px hotpink,
+
+    0 0 60px rgba(255,0,120,.5);
+
+    z-index:999;
+
+    transition:.4s;
+
+}
+
+#musicButton:hover{
+
+    transform:scale(1.12) rotate(8deg);
+
+}
+
+/* -------------------------
+   HERO
+--------------------------*/
+
+#hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+    rgba(0,0,0,.35),
+
+    rgba(0,0,0,.55));
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    max-width:900px;
+
+    z-index:5;
+
+    padding:40px;
+
+}
+
+.vhs-label{
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    background:#ff0000;
+
+    border-radius:25px;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    margin-bottom:25px;
+
+    animation:blink 1s infinite;
+
+}
+
+.hero-content h1{
+
+    font-family:'Caveat';
+
+    font-size:95px;
+
+    line-height:1;
+
+    margin:20px 0;
+
+}
+
+.hero-content h2{
+
+    font-family:'Press Start 2P';
+
+    font-size:18px;
+
+    margin-bottom:15px;
+
+}
+
+.hero-content h3{
+
+    font-size:36px;
+
+    color:var(--gold);
+
+}
+
+.hero-text{
+
+    margin-top:40px;
+
+    font-size:21px;
+
+    line-height:2;
+
+}
+
+/* -------------------------
+   BUTTON
+--------------------------*/
+
+.mainButton{
+
+    display:inline-block;
+
+    margin-top:50px;
+
+    padding:20px 55px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+
+    45deg,
+
+    #ff4f9d,
+
+    #ff93ca);
+
+    box-shadow:
+
+    0 0 25px hotpink,
+
+    0 0 70px rgba(255,105,180,.45);
+
+    transition:.4s;
+
+}
+
+.mainButton:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+
+    0 0 45px hotpink,
+
+    0 0 90px deeppink;
+
+}
+
+/* -------------------------
+   CONTAINER
+--------------------------*/
+
+.container{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+}
+
+/* -------------------------
+   POLAROID
+--------------------------*/
+
+.polaroid{
+
+    background:var(--white);
+
+    color:#222;
+
+    padding:34px 28px;
+
+    border-radius:12px;
+
+    max-width:520px;
+
+    margin:0 auto;
+
+    text-align:center;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+    transform:rotate(-2deg);
+
+    transition:.4s;
+
+}
+
+.polaroid .smallTitle{
+
+    display:block;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:#a05576;
+
+    margin-bottom:12px;
+
+}
+
+.polaroid h2{
+
+    color:#222 !important;
+
+    margin-bottom:14px !important;
+
+}
+
+.polaroid p{
+
+    color:#444;
+
+    line-height:1.6;
+
+}
+
+.polaroid h3{
+
+    color:#222;
+
+}
+
+.polaroid:hover{
+
+    transform:rotate(0deg) scale(1.03);
+
+}
+
+/* -------------------------
+   SECTION
+--------------------------*/
+
+section{
+
+    padding:70px 0;
+
+}
+
+section h2{
+
+    text-align:center;
+
+    font-family:'Caveat';
+
+    font-size:64px;
+
+    margin-bottom:35px;
+
+    color:white;
+
+}
+
+/* -------------------------
+   REVEAL
+--------------------------*/
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:1s;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+/* -------------------------
+   ROSES CONTAINER
+--------------------------*/
+
+#roses-container{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:1;
+
+}
+
+/* -------------------------
+   ANIMATIONS
+--------------------------*/
+
+@keyframes blink{
+
+    50%{
+
+        opacity:.3;
+
+    }
+
+}
+
+@keyframes loading{
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+/* =====================================================
+   PART 2
+   TIMER • TIMELINE • LOCATION
+=====================================================*/
+
+/* ===========================
+   TIMER
+=========================== */
+
+.timer-section{
+
+    position:relative;
+
+    text-align:center;
+
+}
+
+.timer-section h2{
+
+    margin-bottom:45px;
+
+}
+
+#countdown{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:35px;
+
+}
+
+.time-box{
+
+    width:170px;
+
+    height:170px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(18px);
+
+    border:2px solid rgba(255,255,255,.3);
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.18),
+
+    inset 0 0 25px rgba(255,255,255,.15);
+
+    transition:.35s;
+
+}
+
+.time-box:hover{
+
+    transform:translateY(-10px) scale(1.05);
+
+    box-shadow:
+
+    0 0 40px rgba(255,255,255,.45),
+
+    0 0 70px rgba(255,182,193,.55);
+
+}
+
+.time-box span{
+
+    font-size:64px;
+
+    font-weight:700;
+
+    color:#fff;
+
+    text-shadow:
+
+    0 0 18px rgba(255,255,255,.8);
+
+}
+
+.time-box small{
+
+    margin-top:12px;
+
+    font-size:18px;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    color:white;
+
+}
+
+/* ===========================
+   TIMELINE
+=========================== */
+
+.timeline{
+
+    position:relative;
+
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:195px;
+
+    bottom:40px;
+
+    width:4px;
+
+    background:linear-gradient(
+
+        #ffffff,
+
+        #ffd4e5,
+
+        #ff8fb8
+
+    );
+
+    transform:translateX(-50%);
+
+}
+
+.timeline-item{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin:55px 0;
+
+}
+
+.timeline-item:nth-child(even){
+
+    flex-direction:row-reverse;
+
+}
+
+.timeline-time{
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:36px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #ff4f9d,
+
+        #ff9dc9
+
+    );
+
+    box-shadow:
+
+    0 0 35px hotpink,
+
+    0 0 80px rgba(255,105,180,.45);
+
+    z-index:5;
+
+}
+
+.timeline-content{
+
+    width:42%;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(15px);
+
+    padding:35px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.2);
+
+}
+
+.timeline-content h3{
+
+    font-family:'Caveat',cursive;
+
+    font-size:42px;
+
+    color:#fff;
+
+    margin-bottom:18px;
+
+}
+
+.timeline-content p{
+
+    line-height:1.8;
+
+    font-size:18px;
+
+    color:white;
+
+}
+
+/* ===========================
+   LOCATION
+=========================== */
+
+#location{
+
+    text-align:center;
+
+}
+
+#location .polaroid{
+
+    max-width:700px;
+
+    margin:50px auto;
+
+    padding:45px;
+
+    transform:rotate(-1deg);
+
+}
+
+#location h3{
+
+    font-family:'Caveat';
+
+    font-size:48px;
+
+    color:#ff4f9d;
+
+    margin-bottom:20px;
+
+}
+
+#location p{
+
+    font-size:20px;
+
+    line-height:1.9;
+
+    margin-bottom:18px;
+
+}
+
+.glow-button{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:18px 45px;
+
+    border-radius:60px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:700;
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #ff4f9d,
+
+        #ff86bc
+
+    );
+
+    box-shadow:
+
+    0 0 20px hotpink,
+
+    0 0 55px rgba(255,105,180,.45);
+
+    transition:.35s;
+
+}
+
+.glow-button:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+
+    0 0 35px hotpink,
+
+    0 0 80px deeppink;
+
+}
+
+#map{
+
+    width:100%;
+
+    height:500px;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    margin-top:60px;
+
+    border:3px solid rgba(255,255,255,.35);
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.25);
+
+}
+
+/* ===========================
+   DECORATIVE HEARTS
+=========================== */
+
+#location::before{
+
+    content:"❤";
+
+    position:absolute;
+
+    left:10%;
+
+    font-size:90px;
+
+    opacity:.12;
+
+    animation:floatHeart 6s ease-in-out infinite;
+
+}
+
+#location::after{
+
+    content:"❤";
+
+    position:absolute;
+
+    right:10%;
+
+    bottom:15%;
+
+    font-size:70px;
+
+    opacity:.15;
+
+    animation:floatHeart 8s ease-in-out infinite;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes floatHeart{
+
+    0%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:translateY(-25px) rotate(8deg);
+
+    }
+
+    100%{
+
+        transform:translateY(0px) rotate(0deg);
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:980px){
+
+.timeline::before{
+
+display:none;
+
+}
+
+.timeline-item{
+
+flex-direction:column !important;
+
+gap:30px;
+
+}
+
+.timeline-content{
+
+width:100%;
+
+}
+
+.timeline-time{
+
+width:130px;
+
+height:130px;
+
+font-size:28px;
+
+}
+
+#countdown{
+
+gap:20px;
+
+}
+
+.time-box{
+
+width:130px;
+
+height:130px;
+
+}
+
+.time-box span{
+
+font-size:42px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.time-box{
+
+width:110px;
+
+height:110px;
+
+}
+
+.time-box span{
+
+font-size:34px;
+
+}
+
+.time-box small{
+
+font-size:13px;
+
+}
+
+.timeline-content{
+
+padding:25px;
+
+}
+
+#location h3{
+
+font-size:36px;
+
+}
+
+#location p{
+
+font-size:17px;
+
+}
+
+}
+/* =====================================================
+   PART 3
+   GIFT • DRESS CODE • CONTACTS • GALLERY
+=====================================================*/
+
+/* ===========================
+   GIFT
+=========================== */
+
+#gift{
+    position:relative;
+    text-align:center;
+}
+
+.gift-box{
+
+    max-width:760px;
+
+    margin:auto;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(16px);
+
+    border:2px solid rgba(255,255,255,.25);
+
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+
+}
+
+.gift-icon{
+
+    font-size:80px;
+
+    margin-bottom:25px;
+
+    animation:giftJump 2.5s infinite;
+
+}
+
+.gift-box h3{
+
+    margin-top:35px;
+
+    font-family:'Caveat';
+
+    font-size:42px;
+
+    color:#ffe97b;
+
+}
+
+.gift-box p{
+
+    margin:18px 0;
+
+    font-size:20px;
+
+    line-height:1.9;
+
+}
+
+/* ===========================
+   DRESS CODE
+=========================== */
+
+#dresscode{
+
+    text-align:center;
+
+}
+
+.dress-card{
+
+    max-width:650px;
+
+    margin:auto;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    background:white;
+
+    color:#222;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+    transform:rotate(-2deg);
+
+    transition:.4s;
+
+}
+
+.dress-card:hover{
+
+    transform:rotate(0deg) scale(1.03);
+
+}
+
+.dress-card p{
+
+    font-size:22px;
+
+    line-height:1.9;
+
+}
+
+/* ===========================
+   CONTACTS
+=========================== */
+
+#contacts{
+
+    text-align:center;
+
+}
+
+.contact-card{
+
+    max-width:620px;
+
+    margin:auto;
+
+    padding:55px;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.22),
+    rgba(255,255,255,.12));
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.3);
+
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+
+}
+
+.contact-card h3{
+
+    font-size:22px;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    opacity:.85;
+
+}
+
+.contact-card h2{
+
+    margin:25px 0;
+
+    font-family:'Caveat';
+
+    font-size:70px;
+
+}
+
+.phone{
+
+    display:inline-block;
+
+    margin:25px 0;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.phone:hover{
+
+    color:#ffe97b;
+
+}
+
+.contact-card p{
+
+    line-height:1.8;
+
+    font-size:18px;
+
+}
+
+/* ===========================
+   GALLERY
+=========================== */
+
+.gallery-section{
+
+    text-align:center;
+
+}
+
+.gallery-description{
+
+    max-width:700px;
+
+    margin:0 auto 50px;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+
+.gallery-slider{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:25px;
+
+}
+
+.slider-track{
+
+    display:flex;
+
+    gap:35px;
+
+    overflow-x:auto;
+
+    scroll-behavior:smooth;
+
+    padding:20px;
+
+    scroll-snap-type:x proximity;
+
+    -webkit-overflow-scrolling:touch;
+
+}
+
+.slider-track .photo{
+
+    scroll-snap-align:center;
+
+}
+
+/* -------------------------
+   MAP BALLOON POPUP
+--------------------------*/
+
+.map-popup{
+
+    font-family:'Montserrat',sans-serif;
+
+    max-width:220px;
+
+}
+
+.map-popup h3{
+
+    font-family:'Montserrat',sans-serif;
+
+    font-size:16px;
+
+    margin:0 0 6px;
+
+    color:#222;
+
+}
+
+.map-popup p{
+
+    font-size:13px;
+
+    margin:0 0 6px;
+
+    color:#444;
+
+}
+
+.map-popup strong{
+
+    font-size:14px;
+
+    color:#222;
+
+}
+
+#successMessage{
+
+    display:none;
+
+    margin-top:35px;
+
+    padding:28px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.12);
+
+    border:2px solid rgba(255,255,255,.35);
+
+    font-size:20px;
+
+    line-height:1.6;
+
+}
+
+.slider-track::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+.photo{
+
+    min-width:270px;
+
+}
+
+.photo img{
+
+    width:100%;
+
+    border-radius:8px;
+
+    display:block;
+
+}
+
+.photo span{
+
+    display:block;
+
+    margin-top:18px;
+
+    font-family:'Caveat';
+
+    font-size:30px;
+
+}
+
+.photo.polaroid{
+
+    background:white;
+
+    color:#111;
+
+    padding:16px;
+
+    border-radius:8px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.28);
+
+    transition:.4s;
+
+}
+
+.photo.polaroid:nth-child(odd){
+
+    transform:rotate(-4deg);
+
+}
+
+.photo.polaroid:nth-child(even){
+
+    transform:rotate(3deg);
+
+}
+
+.photo.polaroid:hover{
+
+    transform:rotate(0deg) scale(1.08);
+
+    z-index:10;
+
+}
+
+/* ===========================
+   SLIDER BUTTONS
+=========================== */
+
+.slider-btn{
+
+    width:70px;
+
+    height:70px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:34px;
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #ff4f9d,
+    #ff8ec4);
+
+    box-shadow:
+
+    0 0 25px hotpink,
+
+    0 0 55px rgba(255,105,180,.45);
+
+    transition:.35s;
+
+}
+
+.slider-btn:hover{
+
+    transform:scale(1.12);
+
+    box-shadow:
+
+    0 0 35px hotpink,
+
+    0 0 80px deeppink;
+
+}
+
+/* ===========================
+   DECORATION
+=========================== */
+
+.gallery-section::before{
+
+    content:"📼";
+
+    position:absolute;
+
+    left:5%;
+
+    top:20%;
+
+    font-size:70px;
+
+    opacity:.12;
+
+    transform:rotate(-18deg);
+
+}
+
+.gallery-section::after{
+
+    content:"📷";
+
+    position:absolute;
+
+    right:6%;
+
+    bottom:10%;
+
+    font-size:65px;
+
+    opacity:.12;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes giftJump{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+.gift-box,
+.contact-card,
+.dress-card{
+
+padding:35px;
+
+}
+
+.contact-card h2{
+
+font-size:52px;
+
+}
+
+.phone{
+
+font-size:24px;
+
+}
+
+.gallery-slider{
+
+flex-direction:column;
+
+}
+
+.slider-btn{
+
+width:58px;
+height:58px;
+
+}
+
+.photo{
+
+min-width:220px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.gift-box p,
+.contact-card p,
+.dress-card p{
+
+font-size:17px;
+
+}
+
+.gift-box h3{
+
+font-size:32px;
+
+}
+
+.gallery-description{
+
+font-size:17px;
+
+}
+
+.photo{
+
+min-width:200px;
+
+}
+
+}
+/* =====================================================
+   PART 4
+   RSVP • FOOTER
+=====================================================*/
+
+/* ===========================
+   RSVP
+=========================== */
+
+#rsvp{
+    position:relative;
+    text-align:center;
+    overflow:hidden;
+}
+
+#rsvp::before{
+
+    content:"❤";
+
+    position:absolute;
+
+    left:8%;
+
+    top:120px;
+
+    font-size:90px;
+
+    opacity:.08;
+
+    transform:rotate(-20deg);
+
+}
+
+#rsvp::after{
+
+    content:"📼";
+
+    position:absolute;
+
+    right:8%;
+
+    bottom:80px;
+
+    font-size:90px;
+
+    opacity:.08;
+
+    transform:rotate(18deg);
+
+}
+
+#rsvp form{
+
+    max-width:820px;
+
+    margin:60px auto 0;
+
+    padding:55px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(18px);
+
+    border:2px solid rgba(255,255,255,.25);
+
+    box-shadow:
+
+        0 25px 60px rgba(0,0,0,.25);
+
+}
+
+/* ===========================
+   INPUT GROUP
+=========================== */
+
+.input-group{
+
+    margin-bottom:30px;
+
+    text-align:left;
+
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:12px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:white;
+
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+
+    width:100%;
+
+    padding:18px 22px;
+
+    border:none;
+
+    border-radius:18px;
+
+    outline:none;
+
+    font-size:17px;
+
+    font-family:inherit;
+
+    background:rgba(255,255,255,.88);
+
+    transition:.3s;
+
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus{
+
+    background:white;
+
+    box-shadow:
+
+        0 0 20px rgba(255,255,255,.7),
+
+        0 0 40px rgba(255,105,180,.35);
+
+}
+
+textarea{
+
+    resize:vertical;
+
+    min-height:140px;
+
+}
+
+/* ===========================
+   CHECKBOX GRID
+=========================== */
+
+.checkbox-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:14px;
+
+    margin-top:15px;
+
+}
+
+.checkbox-grid label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 18px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.18);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.checkbox-grid label:hover{
+
+    background:rgba(255,255,255,.28);
+
+    transform:translateY(-3px);
+
+}
+
+.checkbox-grid input{
+
+    width:18px;
+
+    height:18px;
+
+}
+
+/* ===========================
+   SUBMIT BUTTON
+=========================== */
+
+#rsvp button{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:22px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #ff4f9d,
+        #ff91cb
+    );
+
+    box-shadow:
+
+        0 0 30px hotpink,
+
+        0 0 60px rgba(255,105,180,.45);
+
+    transition:.35s;
+
+}
+
+#rsvp button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+
+        0 0 40px hotpink,
+
+        0 0 90px deeppink;
+
+}
+
+#rsvp button:active{
+
+    transform:scale(.98);
+
+}
+
+/* ===========================
+   SUCCESS MESSAGE
+=========================== */
+
+.success-message{
+
+    display:none;
+
+    margin-top:30px;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    background:rgba(0,180,120,.25);
+
+    border:2px solid rgba(255,255,255,.3);
+
+    font-size:20px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    margin-top:140px;
+
+    padding:90px 20px;
+
+    text-align:center;
+
+    position:relative;
+
+    background:
+
+        linear-gradient(
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.55)
+        );
+
+}
+
+.footer-content{
+
+    max-width:850px;
+
+    margin:auto;
+
+}
+
+.footer-content h2{
+
+    font-family:'Caveat',cursive;
+
+    font-size:82px;
+
+    margin-bottom:20px;
+
+}
+
+.footer-content p{
+
+    margin:16px 0;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+}
+
+.footer-hearts{
+
+    margin:35px 0;
+
+    font-size:36px;
+
+    letter-spacing:10px;
+
+    animation:heartGlow 2s infinite;
+
+}
+
+footer small{
+
+    display:block;
+
+    margin-top:30px;
+
+    font-size:15px;
+
+    opacity:.8;
+
+}
+
+/* ===========================
+   VHS DECOR
+=========================== */
+
+footer::before{
+
+    content:"📼";
+
+    position:absolute;
+
+    left:6%;
+
+    top:40px;
+
+    font-size:75px;
+
+    opacity:.08;
+
+    transform:rotate(-20deg);
+
+}
+
+footer::after{
+
+    content:"💿";
+
+    position:absolute;
+
+    right:6%;
+
+    bottom:40px;
+
+    font-size:75px;
+
+    opacity:.08;
+
+    transform:rotate(18deg);
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes heartGlow{
+
+    0%{
+
+        transform:scale(1);
+
+        text-shadow:none;
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+        text-shadow:
+
+            0 0 15px white,
+
+            0 0 35px hotpink;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        text-shadow:none;
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+#rsvp form{
+
+padding:35px 25px;
+
+}
+
+.footer-content h2{
+
+font-size:58px;
+
+}
+
+.footer-content p{
+
+font-size:18px;
+
+}
+
+.checkbox-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:480px){
+
+#rsvp form{
+
+padding:25px 18px;
+
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+
+font-size:16px;
+
+padding:15px;
+
+}
+
+#rsvp button{
+
+font-size:18px;
+
+padding:18px;
+
+}
+
+.footer-content h2{
+
+font-size:46px;
+
+}
+
+.footer-hearts{
+
+font-size:28px;
+
+}
+
+}
+/* =====================================================
+   FALLING WHITE ROSES
+   by ChatGPT
+=====================================================*/
+
+#roses-container{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+.rose{
+
+    position:absolute;
+
+    top:-120px;
+
+    width:38px;
+
+    height:38px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:30px;
+
+    line-height:1;
+
+    opacity:.92;
+
+    will-change:transform;
+
+    animation-name:fallRose;
+
+    animation-timing-function:linear;
+
+    animation-iteration-count:1;
+
+    filter:
+
+        drop-shadow(0 0 8px rgba(255,255,255,.75))
+
+        drop-shadow(0 0 18px rgba(255,255,255,.45));
+
+}
+
+.rose.small{
+
+    width:22px;
+
+    height:22px;
+
+    font-size:18px;
+
+}
+
+.rose.medium{
+
+    width:34px;
+
+    height:34px;
+
+    font-size:28px;
+
+}
+
+.rose.large{
+
+    width:48px;
+
+    height:48px;
+
+    font-size:40px;
+
+}
+
+/* ==========================
+   ROSE ANIMATION
+========================== */
+
+@keyframes fallRose{
+
+    0%{
+
+        transform:
+
+        translateY(-120px)
+
+        translateX(0)
+
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    25%{
+
+        transform:
+
+        translateY(25vh)
+
+        translateX(-25px)
+
+        rotate(90deg);
+
+    }
+
+    45%{
+
+        transform:
+
+        translateY(45vh)
+
+        translateX(30px)
+
+        rotate(180deg);
+
+    }
+
+    65%{
+
+        transform:
+
+        translateY(65vh)
+
+        translateX(-40px)
+
+        rotate(260deg);
+
+    }
+
+    85%{
+
+        transform:
+
+        translateY(90vh)
+
+        translateX(35px)
+
+        rotate(330deg);
+
+    }
+
+    100%{
+
+        transform:
+
+        translateY(110vh)
+
+        translateX(-15px)
+
+        rotate(420deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =====================================================
+   SPARKLES
+=====================================================*/
+
+#sparkles{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:2;
+
+}
+
+.spark{
+
+    position:absolute;
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.9;
+
+    box-shadow:
+
+        0 0 10px white,
+
+        0 0 18px white,
+
+        0 0 30px rgba(255,255,255,.7);
+
+    animation:
+
+        sparkleMove linear forwards;
+
+}
+
+.spark.gold{
+
+    background:#ffe28a;
+
+    box-shadow:
+
+        0 0 12px #ffe28a,
+
+        0 0 24px #ffe28a,
+
+        0 0 36px rgba(255,226,138,.65);
+
+}
+
+.spark.pink{
+
+    background:#ffd3ea;
+
+    box-shadow:
+
+        0 0 12px #ffd3ea,
+
+        0 0 24px #ffd3ea,
+
+        0 0 36px rgba(255,190,220,.7);
+
+}
+
+@keyframes sparkleMove{
+
+    0%{
+
+        transform:
+
+            translateY(0)
+
+            scale(.3);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    60%{
+
+        transform:
+
+            translateY(-45px)
+
+            translateX(10px)
+
+            scale(1);
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(-90px)
+
+            translateX(-8px)
+
+            scale(0);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =====================================================
+   GLOW PARTICLES
+=====================================================*/
+
+.glow-particle{
+
+    position:absolute;
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.85);
+
+    filter:blur(1px);
+
+    animation:floatGlow 7s ease-in-out infinite;
+
+}
+
+@keyframes floatGlow{
+
+    0%{
+
+        transform:
+
+            translateY(0)
+
+            translateX(0);
+
+        opacity:.15;
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-45px)
+
+            translateX(20px);
+
+        opacity:.8;
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(-90px)
+
+            translateX(-15px);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =====================================================
+   HEART GLOW
+=====================================================*/
+
+.floating-heart{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    color:white;
+
+    font-size:18px;
+
+    opacity:.35;
+
+    animation:heartFloat 10s linear infinite;
+
+}
+
+@keyframes heartFloat{
+
+    0%{
+
+        transform:
+
+            translateY(0)
+
+            scale(.7);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:.4;
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(-900px)
+
+            translateX(120px)
+
+            rotate(35deg)
+
+            scale(1.5);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =====================================================
+   EXTRA GLOW
+=====================================================*/
+
+.glow{
+
+    animation:glowPulse 3s ease-in-out infinite;
+
+}
+
+@keyframes glowPulse{
+
+    0%{
+
+        box-shadow:
+
+            0 0 0 rgba(255,255,255,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+            0 0 20px rgba(255,255,255,.55),
+
+            0 0 45px rgba(255,192,203,.45);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+            0 0 0 rgba(255,255,255,0);
+
+    }
+
+}
+
+/* =====================================================
+   MOBILE
+=====================================================*/
+
+@media(max-width:768px){
+
+.rose{
+
+width:26px;
+
+height:26px;
+
+}
+
+.spark{
+
+width:4px;
+
+height:4px;
+
+}
+
+.glow-particle{
+
+width:7px;
+
+height:7px;
+
+}
+
+}
+/* =====================================================
+   PART 6
+   VHS • CRT • GLITCH EFFECTS
+=====================================================*/
+
+/* ===========================
+   CRT OVERLAY
+=========================== */
+
+.crt-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:9998;
+
+    background:
+        radial-gradient(circle at center,
+        rgba(255,255,255,.03),
+        rgba(0,0,0,.12));
+
+    mix-blend-mode:soft-light;
+
+    animation:crtFlicker .15s infinite;
+
+}
+
+/* ===========================
+   SCREEN FLICKER
+=========================== */
+
+@keyframes crtFlicker{
+
+    0%{opacity:.95;}
+
+    10%{opacity:.90;}
+
+    20%{opacity:.97;}
+
+    35%{opacity:.88;}
+
+    50%{opacity:.96;}
+
+    65%{opacity:.91;}
+
+    80%{opacity:.98;}
+
+    100%{opacity:.94;}
+
+}
+
+/* ===========================
+   RGB SHIFT
+=========================== */
+
+.rgb-shift{
+
+    position:relative;
+
+}
+
+.rgb-shift::before,
+.rgb-shift::after{
+
+    content:attr(data-text);
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.rgb-shift::before{
+
+    color:#ff0066;
+
+    transform:translate(-2px,0);
+
+    opacity:.55;
+
+    mix-blend-mode:screen;
+
+}
+
+.rgb-shift::after{
+
+    color:#00e5ff;
+
+    transform:translate(2px,0);
+
+    opacity:.55;
+
+    mix-blend-mode:screen;
+
+}
+
+/* ===========================
+   VHS GLITCH
+=========================== */
+
+.glitch{
+
+    position:relative;
+
+    display:inline-block;
+
+    animation:glitchMain 3s infinite;
+
+}
+
+.glitch::before,
+.glitch::after{
+
+    content:attr(data-text);
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+}
+
+.glitch::before{
+
+    color:#ff2d7d;
+
+    clip-path:inset(0 0 45% 0);
+
+    animation:glitchTop 2.8s infinite;
+
+}
+
+.glitch::after{
+
+    color:#00eaff;
+
+    clip-path:inset(55% 0 0 0);
+
+    animation:glitchBottom 2.5s infinite;
+
+}
+
+@keyframes glitchMain{
+
+    0%,90%,100%{
+
+        transform:none;
+
+    }
+
+    91%{
+
+        transform:translate(-2px,1px);
+
+    }
+
+    92%{
+
+        transform:translate(3px,-2px);
+
+    }
+
+    93%{
+
+        transform:translate(-1px,2px);
+
+    }
+
+    94%{
+
+        transform:none;
+
+    }
+
+}
+
+@keyframes glitchTop{
+
+    0%,90%,100%{
+
+        transform:none;
+
+    }
+
+    91%{
+
+        transform:translate(-6px,-2px);
+
+    }
+
+    92%{
+
+        transform:translate(4px,2px);
+
+    }
+
+}
+
+@keyframes glitchBottom{
+
+    0%,90%,100%{
+
+        transform:none;
+
+    }
+
+    91%{
+
+        transform:translate(5px,2px);
+
+    }
+
+    92%{
+
+        transform:translate(-4px,-2px);
+
+    }
+
+}
+
+/* ===========================
+   VHS TRACKING LINES
+=========================== */
+
+.vhs-tracking{
+
+    position:fixed;
+
+    left:0;
+
+    width:100%;
+
+    height:6px;
+
+    background:
+
+        linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,.8),
+        transparent);
+
+    opacity:.08;
+
+    pointer-events:none;
+
+    z-index:9997;
+
+    animation:vhsTracking 10s linear infinite;
+
+}
+
+@keyframes vhsTracking{
+
+    from{
+
+        top:-10px;
+
+    }
+
+    to{
+
+        top:110%;
+
+    }
+
+}
+
+/* ===========================
+   TV STATIC FLASH
+=========================== */
+
+.tv-flash{
+
+    animation:tvFlash 12s infinite;
+
+}
+
+@keyframes tvFlash{
+
+    0%,96%,100%{
+
+        filter:none;
+
+    }
+
+    97%{
+
+        filter:brightness(1.25);
+
+    }
+
+    98%{
+
+        filter:contrast(1.35);
+
+    }
+
+    99%{
+
+        filter:brightness(.85);
+
+    }
+
+}
+
+/* ===========================
+   CASSETTE SHADOW
+=========================== */
+
+.cassette{
+
+    position:relative;
+
+    transition:.4s;
+
+}
+
+.cassette:hover{
+
+    transform:translateY(-8px) rotate(-1deg);
+
+    box-shadow:
+
+        0 20px 40px rgba(0,0,0,.35),
+
+        0 0 30px rgba(255,255,255,.15);
+
+}
+
+/* ===========================
+   VHS NOISE PULSE
+=========================== */
+
+.noise{
+
+    animation:noisePulse .25s infinite;
+
+}
+
+@keyframes noisePulse{
+
+    0%{
+
+        opacity:.06;
+
+    }
+
+    50%{
+
+        opacity:.12;
+
+    }
+
+    100%{
+
+        opacity:.08;
+
+    }
+
+}
+
+/* ===========================
+   SCANLINES ANIMATION
+=========================== */
+
+.scanlines{
+
+    animation:scanMove 7s linear infinite;
+
+}
+
+@keyframes scanMove{
+
+    from{
+
+        background-position:0 0;
+
+    }
+
+    to{
+
+        background-position:0 250px;
+
+    }
+
+}
+
+/* ===========================
+   VHS TITLE EFFECT
+=========================== */
+
+.vhs-title{
+
+    display:inline-block;
+
+    position:relative;
+
+    text-shadow:
+
+        -2px 0 #ff4d8d,
+
+         2px 0 #00d8ff;
+
+    animation:titleShake 5s infinite;
+
+}
+
+@keyframes titleShake{
+
+    0%,96%,100%{
+
+        transform:none;
+
+    }
+
+    97%{
+
+        transform:translateX(-2px);
+
+    }
+
+    98%{
+
+        transform:translateX(2px);
+
+    }
+
+    99%{
+
+        transform:translateX(-1px);
+
+    }
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:768px){
+
+    .crt-overlay{
+
+        opacity:.75;
+
+    }
+
+    .vhs-tracking{
+
+        height:4px;
+
+    }
+
+}
+/* =====================================================
+   LIGHT TEXT CORRECTION FOR DARK VHS BACKGROUND
+===================================================== */
+
+
+/* Основной светлый текст */
+
+body,
+p,
+span,
+li,
+label,
+small{
+
+    color:#ffaa9b;
+
+    text-shadow:
+
+    0 2px 8px rgba(0,0,0,.2);
+
+}
+
+
+
+/* Все заголовки */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+    color:#fff;
+
+    text-shadow:
+
+    0 3px 12px rgba(0,0,0,.50),
+
+    0 0 20px rgba(255,255,255,.15);
+
+}
+
+
+
+/* Золотые свадебные заголовки */
+
+.hero-title,
+.gold-text,
+.section-title,
+.countdown-title{
+
+    color:#ffe58a;
+
+    text-shadow:
+
+    0 0 10px rgba(255,229,138,.8),
+
+    0 0 35px rgba(255,190,80,.45);
+
+}
+
+
+
+/* Исправляем карточки с белым фоном */
+
+.dress-card,
+.photo.polaroid,
+.card,
+.info-card{
+
+
+    color:#222;
+
+
+}
+
+
+
+.dress-card h2,
+.dress-card h3,
+.photo.polaroid span{
+
+
+    color:#3a163d;
+
+
+    text-shadow:none;
+
+}
+
+
+
+/* Текст внутри стеклянных блоков */
+
+.gift-box,
+.contact-card,
+#rsvp form{
+
+
+    color:white;
+
+}
+
+
+
+.gift-box p,
+.contact-card p,
+#rsvp label{
+
+
+    color:#fff;
+
+}
+
+
+
+/* Чёрные ссылки меняем */
+
+a{
+
+    color:#ffe58a;
+
+}
+
+
+a:hover{
+
+    color:white;
+
+}
+
+
+
+/* Кнопки */
+
+button,
+.glow-button{
+
+
+    color:white;
+
+}
+
+
+
+/* Информация на карте */
+
+.map-popup{
+
+
+    color:#222;
+
+}
+
+
+.map-popup h3{
+
+
+    color:#7a1f50;
+
+}
+.hero-photo{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin:35px 0;
+
+}
+
+
+.hero-photo img{
+
+    width:320px;
+
+    max-width:90%;
+
+    border:10px solid #ffffff;
+
+    border-radius:8px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.45);
+
+    transform:rotate(-3deg);
+
+    transition:.4s;
+
+}
+
+
+.hero-photo img:hover{
+
+    transform:rotate(0deg) scale(1.04);
+
+}
+.love-title,
+.love-subtitle{
+    text-align: center;
+}
+
+.love-title{
+    margin-bottom: 10px;
+}
+
+.love-subtitle{
+    margin-top: 0;
+}
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+/* Запрещаем горизонтальную прокрутку */
+
+html,
+body{
+    overflow-x:hidden;
+}
+
+/* Все изображения */
+
+img{
+    max-width:100%;
+    height:auto;
+    display:block;
+}
+
+/* Контейнер */
+
+.container{
+    width:min(1200px,92%);
+    margin:0 auto;
+}
+
+/* ===========================
+        Планшеты
+=========================== */
+
+@media (max-width:992px){
+
+.hero{
+    padding:80px 20px;
+}
+
+.hero-title{
+    font-size:54px;
+}
+
+.hero-subtitle{
+    font-size:24px;
+}
+
+section{
+    padding:70px 20px;
+}
+
+.timeline{
+    flex-direction:column;
+}
+
+.gallery-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.countdown{
+    gap:15px;
+}
+
+}
+
+
+
+/* ===========================
+        Телефоны
+=========================== */
+
+@media (max-width:768px){
+
+.hero{
+
+padding:60px 20px;
+
+text-align:center;
+
+}
+
+.hero-title{
+
+font-size:42px;
+
+line-height:1.1;
+
+}
+
+.hero-subtitle{
+
+font-size:22px;
+
+}
+
+.hero-text{
+
+font-size:18px;
+
+}
+
+.hero-photo img{
+
+width:250px;
+
+margin:auto;
+
+}
+
+
+
+section{
+
+padding:60px 18px;
+
+}
+
+
+
+h2{
+
+font-size:34px;
+
+}
+
+
+
+h3{
+
+font-size:24px;
+
+}
+
+
+
+p{
+
+font-size:17px;
+
+line-height:1.7;
+
+}
+
+
+
+/* Таймер */
+
+.countdown{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:15px;
+
+}
+
+.countdown-item{
+
+padding:15px;
+
+}
+
+
+
+/* Таймлайн */
+
+.timeline{
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.timeline-item{
+
+width:100%;
+
+}
+
+
+
+/* Галерея */
+
+.gallery-grid{
+
+grid-template-columns:1fr;
+
+gap:20px;
+
+}
+
+.polaroid{
+
+width:100%;
+
+}
+
+
+
+/* Карта */
+
+#map{
+
+height:320px;
+
+}
+
+
+
+/* RSVP */
+
+.rsvp-form{
+
+padding:25px;
+
+}
+
+input,
+textarea,
+select{
+
+font-size:16px;
+
+}
+
+
+
+/* Кнопки */
+
+button,
+.glow-button{
+
+width:100%;
+
+font-size:18px;
+
+padding:16px;
+
+}
+
+
+
+/* Контакты */
+
+.contacts{
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+
+
+/* Подарок */
+
+.gift-box{
+
+padding:25px;
+
+}
+
+
+
+/* Фото */
+
+.slider img{
+
+height:260px;
+
+object-fit:cover;
+
+}
+
+}
+
+
+
+/* ===========================
+        Маленькие телефоны
+=========================== */
+
+@media (max-width:480px){
+
+.hero-title{
+
+font-size:34px;
+
+}
+
+.hero-subtitle{
+
+font-size:20px;
+
+}
+
+.hero-text{
+
+font-size:16px;
+
+}
+
+h2{
+
+font-size:28px;
+
+}
+
+h3{
+
+font-size:22px;
+
+}
+
+p{
+
+font-size:16px;
+
+}
+
+
+
+.hero-photo img{
+
+width:210px;
+
+}
+
+
+
+.countdown{
+
+grid-template-columns:1fr 1fr;
+
+}
+
+
+
+.timeline-item{
+
+padding:18px;
+
+}
+
+
+
+.music-btn{
+
+right:15px;
+
+bottom:15px;
+
+width:55px;
+
+height:55px;
+
+font-size:22px;
+
+border-radius:50%;
+
+padding:0;
+
+}
+
+
+
+.glow-button{
+
+font-size:17px;
+
+padding:14px;
+
+}
+
+
+
+.rsvp-form{
+
+padding:20px;
+
+}
+
+
+
+input,
+textarea,
+select{
+
+padding:14px;
+
+}
+
+}
+
+
+
+/* ===========================
+      Очень маленькие экраны
+=========================== */
+
+@media (max-width:360px){
+
+.hero-title{
+
+font-size:28px;
+
+}
+
+.hero-subtitle{
+
+font-size:18px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+p{
+
+font-size:15px;
+
+}
+
+}
+@media (max-width:768px){
+
+}
+/* =====================================================
+   GALLERY ARROWS OVER TRACK (MOBILE)
+===================================================== */
+
+@media(max-width:600px){
+
+    .gallery-slider{
+
+        gap:0;
+
+    }
+
+    .slider-btn{
+
+        position:absolute;
+
+        z-index:5;
+
+        top:50%;
+
+        transform:translateY(-50%);
+
+        width:48px;
+
+        height:48px;
+
+        font-size:24px;
+
+        opacity:.85;
+
+    }
+
+    .slider-btn.prev{
+
+        left:2px;
+
+    }
+
+    .slider-btn.next{
+
+        right:2px;
+
+    }
+
+    .slider-btn:hover{
+
+        transform:translateY(-50%) scale(1.1);
+
+    }
+
+}
+
+/* =====================================================
+   RETRO 8-BIT THEME (Dendy / NES, 90-е)
+   Единая гарнитура Press Start 2P на всех устройствах.
+   Блок в конце файла — переопределяет всё выше.
+===================================================== */
+
+body,
+h1, h2, h3, h4,
+p, a, span, li, label, small, strong, em, button,
+input, select, textarea, option{
+
+    font-family:'Press Start 2P', monospace !important;
+
+}
+
+/* --- Кегли: крупный для заголовков, мелкий для текста --- */
+
+body, p, li, label, a, small{
+
+    font-size:clamp(9px, 1.6vw, 12px);
+
+    line-height:2;
+
+}
+
+section h2{
+
+    font-size:clamp(17px, 3.2vw, 28px);
+
+    line-height:1.6;
+
+    margin-bottom:45px;
+
+}
+
+h3{
+
+    font-size:clamp(11px, 2.2vw, 16px);
+
+    line-height:1.8;
+
+}
+
+.hero-content h2{
+
+    font-size:clamp(9px, 1.8vw, 12px);
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+}
+
+.hero-content h1{
+
+    font-size:clamp(15px, 3.4vw, 30px);
+
+    line-height:1.7;
+
+    margin:22px 0;
+
+}
+
+.hero-content h1.hero-title{
+
+    font-size:clamp(18px, 4vw, 36px);
+
+}
+
+.hero-text{
+
+    font-size:clamp(9px, 1.7vw, 12px) !important;
+
+    line-height:2.1 !important;
+
+}
+
+.logo{
+
+    font-size:clamp(9px, 1.5vw, 12px);
+
+    line-height:1.6;
+
+}
+
+nav a{
+
+    font-size:clamp(8px, 1.2vw, 10px);
+
+}
+
+.mobile-menu a{
+
+    font-size:12px;
+
+    line-height:2;
+
+}
+
+.smallTitle{
+
+    font-size:9px !important;
+
+    letter-spacing:3px;
+
+}
+
+/* --- Дата в полароиде: крупно, по центру --- */
+
+.date-section .polaroid h2{
+
+    font-size:clamp(26px, 5vw, 44px) !important;
+
+    line-height:1.4;
+
+    text-align:center;
+
+    margin:10px 0 16px !important;
+
+}
+
+/* --- Отсчёт --- */
+
+.time-box span{
+
+    font-size:clamp(16px, 2.6vw, 26px);
+
+}
+
+.time-box small{
+
+    font-size:8px;
+
+    letter-spacing:2px;
+
+}
+
+/* --- Таймлайн --- */
+
+.timeline-time{
+
+    font-size:clamp(10px, 1.5vw, 14px);
+
+}
+
+.timeline-content h3{
+
+    font-size:13px;
+
+    margin-bottom:14px;
+
+}
+
+.timeline-content p{
+
+    font-size:10px;
+
+    line-height:2;
+
+}
+
+/* --- Кнопки --- */
+
+.mainButton,
+.glow-button{
+
+    font-size:clamp(9px, 1.4vw, 11px);
+
+    line-height:1.8;
+
+}
+
+/* --- Формы --- */
+
+input, select, textarea{
+
+    font-size:10px !important;
+
+    line-height:1.8;
+
+}
+
+.checkbox-grid label{
+
+    font-size:9px;
+
+}
+
+/* --- Футер, кассета, прочее --- */
+
+.footer-content h2{
+
+    font-size:clamp(14px, 2.4vw, 20px);
+
+}
+
+.love-title{
+
+    font-size:clamp(14px, 2.6vw, 22px);
+
+}
+
+.love-subtitle{
+
+    font-size:clamp(9px, 1.6vw, 12px);
+
+}
+
+.gallery-description{
+
+    font-size:10px !important;
+
+}
+
+.photo span{
+
+    font-size:9px !important;
+
+    line-height:1.8;
+
+}
+
+#successMessage{
+
+    font-size:10px;
+
+    line-height:2.1;
+
+}
+
+/* =====================================================
+   ПИКСЕЛЬНЫЕ РАМКИ И ЖЁСТКИЕ ТЕНИ
+===================================================== */
+
+.mainButton,
+.glow-button,
+.slider-btn,
+.menu-toggle,
+#musicButton,
+.time-box,
+.timeline-content,
+.polaroid,
+.photo.polaroid,
+.dress-card,
+.gift-box,
+.contact-card,
+#successMessage,
+input, select, textarea,
+#map{
+
+    border-radius:0 !important;
+
+}
+
+.mainButton,
+.glow-button{
+
+    border:3px solid #fff;
+
+    box-shadow:4px 4px 0 rgba(0,0,0,.6);
+
+    transition:.15s;
+
+}
+
+.mainButton:hover,
+.glow-button:hover{
+
+    transform:translate(-2px,-2px);
+
+    box-shadow:6px 6px 0 rgba(0,0,0,.6);
+
+}
+
+.time-box,
+.timeline-content,
+.dress-card,
+.gift-box,
+.contact-card{
+
+    border:3px solid rgba(255,255,255,.55) !important;
+
+    box-shadow:5px 5px 0 rgba(0,0,0,.45) !important;
+
+}
+
+.polaroid{
+
+    border:3px solid #fff;
+
+    box-shadow:6px 6px 0 rgba(0,0,0,.5);
+
+}
+
+.hero-photo img{
+
+    border-radius:0 !important;
+
+    border:4px solid #fff;
+
+    box-shadow:8px 8px 0 rgba(0,0,0,.5);
+
+}
+
+#musicButton{
+
+    width:auto;
+
+    height:auto;
+
+    padding:12px 16px;
+
+    font-size:9px;
+
+    background:#ff5c9d;
+
+    border:3px solid #fff;
+
+    box-shadow:4px 4px 0 rgba(0,0,0,.6);
+
+}
+
+#musicButton:hover{
+
+    transform:translate(-2px,-2px);
+
+    box-shadow:6px 6px 0 rgba(0,0,0,.6);
+
+}
+
+.slider-btn{
+
+    border:3px solid #fff !important;
+
+    box-shadow:4px 4px 0 rgba(0,0,0,.55);
+
+    font-size:20px;
+
+}
+
+/* --- Слоты под будущие фото карусели --- */
+
+.photo-slot{
+
+    width:100%;
+
+    aspect-ratio:1/1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:14px;
+
+    font-size:42px;
+
+    background:
+    repeating-linear-gradient(
+        0deg,
+        #16101f 0 4px,
+        #1c1428 4px 8px
+    );
+
+    border:3px dashed rgba(255,255,255,.45);
+
+}
+
+.photo-slot span{
+
+    font-size:8px !important;
+
+    color:#cfc3dd;
+
+    letter-spacing:2px;
+
+}
+
+/* =====================================================
+   ЗАГРУЗОЧНЫЙ ЭКРАН — СТАРАЯ КОНСОЛЬ
+===================================================== */
+
+#loader{
+
+    background:#0a0812;
+
+}
+
+.loader-top{
+
+    color:#8f86a3;
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    margin-bottom:24px;
+
+}
+
+.loader-content h1{
+
+    font-family:'Press Start 2P', monospace !important;
+
+    color:#00ff66;
+
+    font-size:clamp(16px, 4vw, 30px);
+
+    line-height:1.6;
+
+    margin-bottom:40px;
+
+    text-shadow:0 0 14px rgba(0,255,102,.55);
+
+}
+
+.loading-bar{
+
+    width:min(320px, 76vw);
+
+    border:3px solid #00ff66;
+
+    padding:3px;
+
+    overflow:hidden;
+
+}
+
+.loading-progress{
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #00ff66 0 14px,
+        #049b43 14px 18px
+    );
+
+    animation:loading 2.2s steps(14, end) forwards;
+
+}
+
+.loader-status{
+
+    margin-top:22px;
+
+    font-size:10px;
+
+    color:#00ff66;
+
+    letter-spacing:2px;
+
+}
+
+.loader-dots{
+
+    animation:blinkPixel 1s steps(2, start) infinite;
+
+}
+
+.press-start{
+
+    margin-top:16px;
+
+    font-size:9px;
+
+    color:#ffe58a;
+
+    letter-spacing:2px;
+
+    animation:blinkPixel 1.2s steps(2, start) infinite;
+
+}
+
+@keyframes blinkPixel{
+
+    50%{ opacity:0; }
+
+}
+
+/* =====================================================
+   ФИКС: полоса таймлайна не перекрывает заголовок
+===================================================== */
+
+.timeline h2{
+
+    position:relative;
+
+    z-index:6;
+
+}
+
+.timeline::before{
+
+    top:210px;
+
+}
+
+/* =====================================================
+   БАЛУН КАРТЫ: текст внутри контейнера, мелкий кегль
+===================================================== */
+
+.map-popup{
+
+    width:200px;
+
+    max-width:200px;
+
+    white-space:normal;
+
+    word-break:break-word;
+
+}
+
+.map-popup h3{
+
+    font-size:10px !important;
+
+    line-height:1.7;
+
+    margin:0 0 8px;
+
+}
+
+.map-popup p{
+
+    font-size:8px !important;
+
+    line-height:1.8;
+
+    margin:0 0 6px;
+
+}
+
+.map-popup strong{
+
+    font-size:9px;
+
+}
+
+/* =====================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ РЕТРО-ТЕМЫ
+===================================================== */
+
+@media(max-width:600px){
+
+    section{
+
+        padding:56px 0;
+
+    }
+
+    section h2{
+
+        font-size:16px;
+
+        line-height:1.7;
+
+        padding:0 14px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:16px;
+
+    }
+
+    .hero-content h1.hero-title{
+
+        font-size:19px;
+
+    }
+
+    .date-section .polaroid h2{
+
+        font-size:24px !important;
+
+    }
+
+    .time-box span{
+
+        font-size:15px;
+
+    }
+
+    .time-box small{
+
+        font-size:7px;
+
+    }
+
+    .timeline-time{
+
+        font-size:10px;
+
+    }
+
+    #musicButton{
+
+        right:14px;
+
+        bottom:14px;
+
+        padding:10px 12px;
+
+        font-size:8px;
+
+    }
+
+    .mobile-menu a{
+
+        font-size:11px;
+
+    }
+
+}
+
+/* --- Сердечки за курсором: fixed, не расширяют страницу --- */
+
+.cursor-heart{
+
+    position:fixed;
+
+    pointer-events:none;
+
+    color:#ff8fb8;
+
+    font-size:14px;
+
+    z-index:50;
+
+    transform:translate(-50%,-50%);
+
+    animation:cursorHeartFade 1.2s ease-out forwards;
+
+}
+
+@keyframes cursorHeartFade{
+
+    to{
+
+        opacity:0;
+
+        transform:translate(-50%,-160%) scale(.6);
+
+    }
+
+}
+
+/* --- Логотип в шапке: та же пиксельная гарнитура --- */
+
+.logo{
+
+    font-family:'Press Start 2P', monospace !important;
+
+}
+
+/* --- Карусель не должна распирать страницу --- */
+
+.gallery-slider{
+
+    max-width:100%;
+
+}
+
+.slider-track{
+
+    min-width:0;
+
+    flex:1;
+
+    width:100%;
+
+    max-width:100%;
+
+}
+
+/* =====================================================
+   ДРЕСС-КОД: РЕТРО-ОКНО В СТИЛЕ 90-х
+===================================================== */
+
+.dress-window{
+
+    max-width:760px;
+
+    margin:0 auto 55px;
+
+    border:4px solid #e8e2f0;
+
+    background:#241a33;
+
+    box-shadow:8px 8px 0 rgba(0,0,0,.55);
+
+    text-align:left;
+
+}
+
+.dress-titlebar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:linear-gradient(90deg,#3b2ea8,#7b3fd4);
+
+    padding:10px 14px;
+
+    border-bottom:4px solid #e8e2f0;
+
+}
+
+.dress-title-text{
+
+    font-size:10px;
+
+    color:#fff;
+
+    letter-spacing:2px;
+
+}
+
+.dress-title-buttons span{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:22px;
+
+    height:22px;
+
+    margin-left:6px;
+
+    background:#cfc7dd;
+
+    color:#241a33;
+
+    font-size:10px;
+
+    border:2px solid #fff;
+
+    box-shadow:2px 2px 0 rgba(0,0,0,.5);
+
+}
+
+.dress-body{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:26px;
+
+    padding:28px;
+
+}
+
+.dress-col h3{
+
+    font-size:13px;
+
+    margin-bottom:16px;
+
+    color:var(--gold);
+
+}
+
+.dress-col p{
+
+    font-size:10px;
+
+    line-height:2.1;
+
+    color:#efe9f7;
+
+}
+
+.dress-accent{
+
+    color:#ff8fb8;
+
+    margin-top:12px;
+
+}
+
+/* =====================================================
+   КОЛЛАЖ 3×3 «ВДОХНОВЕНИЕ ИЗ 90-х» (тетрис-рамки)
+===================================================== */
+
+.collage-title{
+
+    text-align:center;
+
+    font-size:clamp(12px, 2vw, 16px);
+
+    margin:10px 0 30px;
+
+    color:#fff;
+
+}
+
+.dress-collage{
+
+    display:grid;
+
+    grid-template-columns:repeat(3, 1fr);
+
+    gap:16px;
+
+    max-width:820px;
+
+    margin:0 auto;
+
+}
+
+.collage-item{
+
+    position:relative;
+
+    aspect-ratio:3/4;
+
+    overflow:hidden;
+
+    border:4px solid #fff;
+
+    box-shadow:5px 5px 0 rgba(0,0,0,.5);
+
+    transition:transform .25s, box-shadow .25s;
+
+    background:#000;
+
+}
+
+/* тетрис-палитра рамок */
+
+.collage-item:nth-child(1){ border-color:#00e5ff; }
+.collage-item:nth-child(2){ border-color:#ffe000; }
+.collage-item:nth-child(3){ border-color:#b967ff; }
+.collage-item:nth-child(4){ border-color:#2bde73; }
+.collage-item:nth-child(5){ border-color:#ff4d5a; }
+.collage-item:nth-child(6){ border-color:#ff9f1c; }
+.collage-item:nth-child(7){ border-color:#4d7cff; }
+.collage-item:nth-child(8){ border-color:#ff8fb8; }
+.collage-item:nth-child(9){ border-color:#c6ff4d; }
+
+.collage-item img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:transform .35s;
+
+}
+
+.collage-item:hover,
+.collage-item:active{
+
+    transform:scale(1.12);
+
+    z-index:20;
+
+    box-shadow:0 18px 45px rgba(0,0,0,.65);
+
+}
+
+.collage-item:hover img{
+
+    transform:scale(1.08);
+
+}
+
+/* --- Фото карусели: единый вертикальный формат --- */
+
+.slider-track .photo img{
+
+    width:100%;
+
+    aspect-ratio:3/4;
+
+    object-fit:cover;
+
+}
+
+/* --- Мобильная адаптация новых блоков --- */
+
+@media(max-width:700px){
+
+    .dress-window{
+
+        margin-bottom:40px;
+
+    }
+
+    .dress-body{
+
+        grid-template-columns:1fr;
+
+        gap:20px;
+
+        padding:20px 16px;
+
+    }
+
+    .dress-collage{
+
+        gap:10px;
+
+        padding:0 4px;
+
+    }
+
+    .collage-item{
+
+        border-width:3px;
+
+        box-shadow:3px 3px 0 rgba(0,0,0,.5);
+
+    }
+
+    .dress-title-buttons span{
+
+        width:18px;
+
+        height:18px;
+
+        font-size:8px;
+
+    }
+
+}
